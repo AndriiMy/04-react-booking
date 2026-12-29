@@ -11,11 +11,9 @@ const bookingSchema = z.object({
   roomId: z.string().min(1, { error: "Select a room." }),
   name: z
     .string()
+    .trim()
     .min(2, { error: "At least 2 characters" })
-    .max(50, { error: "Up to 50 characters" })
-    .refine((value) => value.trim() === value, {
-      error: "Remove spaces at the beginning and end",
-    }),
+    .max(50, { error: "Up to 50 characters" }),
   phone: z
     .string()
     .regex(/^\+380\d{9}$/, {
@@ -39,10 +37,8 @@ const bookingSchema = z.object({
   extras: z.array(z.string()),
   comment: z
     .string()
-    .max(200, { error: "Up to 200 characters" })
-    .refine((value) => value.trim() === value, {
-      error: "Remove spaces at the beginning and end",
-    }),
+    .trim()
+    .max(200, { error: "Up to 200 characters" }),
 });
 
 type BookingFormValues = z.infer<typeof bookingSchema>;
