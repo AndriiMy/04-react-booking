@@ -31,8 +31,9 @@ const bookingSchema = z.object({
     .refine(
       (date) => date === "" || date >= new Date().toLocaleDateString("en-CA"),
       {
-      error: "This date is in the past",
-    }),
+        error: "This date is in the past",
+      },
+    ),
   guests: z.coerce.number().min(1, { error: "At least 1 guest" }),
   mealPlan: z.string().min(1, { error: "Choose a meal plan" }),
   extras: z.array(z.string()),
@@ -80,10 +81,10 @@ export function BookingForm({ rooms }: BookingFormProps) {
   });
 
   useEffect(() => {
-    if (isSubmitSuccessful && !errors.root) {
+    if (isSubmitSuccessful && !isSubmitting && !errors.root) {
       reset(defaultValues);
     }
-  }, [isSubmitSuccessful, errors.root, reset]);
+  }, [isSubmitSuccessful, isSubmitting, errors.root, reset]);
 
   async function handleFormSubmit(values: BookingFormValues) {
     clearErrors("root");
